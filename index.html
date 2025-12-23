@@ -1,0 +1,1915 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polad Uşaq Danışma - Azərbaycan Dili Öyrətmə Platforması</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #FF6B8B;
+            --secondary-color: #4ECDC4;
+            --accent-color: #FFD166;
+            --light-color: #FFF9F2;
+            --dark-color: #2A2D43;
+            --purple-color: #9D6BFF;
+            --green-color: #06D6A0;
+            --blue-color: #118AB2;
+            --pink-color: #FF6B9D;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Nunito', 'Comic Neue', cursive, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #F9F7FF 0%, #E6F7FF 100%);
+            color: #333;
+            overflow-x: hidden;
+            min-height: 100vh;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><path fill="%23FFD166" fill-opacity="0.1" d="M30,30 Q50,20 70,30 T90,30 Q70,50 90,70 T90,90 Q70,70 50,90 T30,90 Q20,70 10,50 T30,10 Q50,20 70,10Z"/></svg>');
+        }
+        
+        /* Header - Uşaq Dizaynı */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--purple-color));
+            color: white;
+            padding: 1.2rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 8px 25px rgba(255, 107, 139, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 6px solid var(--accent-color);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-icon {
+            font-size: 3rem;
+            color: var(--accent-color);
+            filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.2));
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .logo h1 {
+            font-size: 2.2rem;
+            font-weight: 900;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            color: white;
+        }
+        
+        .logo span {
+            color: var(--accent-color);
+            font-weight: 900;
+        }
+        
+        .logo-subtitle {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 600;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.2rem;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            padding: 0.6rem 1.2rem;
+            border-radius: 25px;
+            transition: all 0.3s;
+            background-color: rgba(255, 255, 255, 0.15);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        nav a i {
+            font-size: 1.2rem;
+        }
+        
+        nav a:hover, nav a.active {
+            background-color: var(--accent-color);
+            color: var(--dark-color);
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Main Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        /* Welcome Banner */
+        .welcome-banner {
+            background: linear-gradient(135deg, var(--secondary-color), var(--blue-color));
+            border-radius: 25px;
+            padding: 2.5rem;
+            margin-bottom: 3rem;
+            color: white;
+            box-shadow: 0 10px 30px rgba(78, 205, 196, 0.3);
+            position: relative;
+            overflow: hidden;
+            border: 5px solid white;
+        }
+        
+        .welcome-banner::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 30px 30px;
+            animation: float 20s linear infinite;
+        }
+        
+        @keyframes float {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(-30px, -30px) rotate(360deg); }
+        }
+        
+        .welcome-banner h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .welcome-banner p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            line-height: 1.6;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .character {
+            position: absolute;
+            bottom: 0;
+            right: 30px;
+            font-size: 8rem;
+            color: rgba(255, 255, 255, 0.2);
+            z-index: 1;
+        }
+        
+        /* Dashboard - Kartlar */
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 25px;
+            padding: 2rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border: 5px solid transparent;
+        }
+        
+        .card:hover {
+            transform: translateY(-15px) scale(1.03);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            border-color: var(--accent-color);
+        }
+        
+        .card:nth-child(1) { background: linear-gradient(145deg, #FFE5EC, white); }
+        .card:nth-child(2) { background: linear-gradient(145deg, #E5FFF9, white); }
+        .card:nth-child(3) { background: linear-gradient(145deg, #FFF9E5, white); }
+        .card:nth-child(4) { background: linear-gradient(145deg, #F0E5FF, white); }
+        
+        .card-icon {
+            font-size: 4.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+            filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.1));
+        }
+        
+        .card h2 {
+            color: var(--dark-color);
+            margin-bottom: 1rem;
+            font-size: 2rem;
+            font-weight: 900;
+        }
+        
+        .card p {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+        
+        .card-button {
+            background: linear-gradient(135deg, var(--primary-color), var(--purple-color));
+            color: white;
+            border: none;
+            padding: 1rem 2.2rem;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: auto;
+            box-shadow: 0 5px 15px rgba(255, 107, 139, 0.4);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .card-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 20px rgba(255, 107, 139, 0.6);
+        }
+        
+        /* Custom Input Section */
+        .custom-input-section {
+            background: white;
+            border-radius: 25px;
+            padding: 2.5rem;
+            margin: 3rem 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border: 5px solid var(--light-color);
+        }
+        
+        .custom-input-section h2 {
+            color: var(--dark-color);
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .input-container {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .custom-input {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            border: 3px solid var(--secondary-color);
+            border-radius: 20px;
+            font-size: 1.2rem;
+            outline: none;
+            transition: all 0.3s;
+        }
+        
+        .custom-input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(255, 107, 139, 0.2);
+        }
+        
+        .voice-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .voice-button {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .girl-voice {
+            background: linear-gradient(135deg, var(--pink-color), #FF8E9D);
+            color: white;
+        }
+        
+        .boy-voice {
+            background: linear-gradient(135deg, var(--blue-color), #2D9CDB);
+            color: white;
+        }
+        
+        .voice-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Module Sections */
+        .module-section {
+            display: none;
+            background: white;
+            border-radius: 30px;
+            padding: 2.5rem;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+            border: 5px solid var(--light-color);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .module-section.active {
+            display: block;
+            animation: slideIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(30px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        
+        .module-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 4px dashed var(--accent-color);
+        }
+        
+        .module-header h2 {
+            color: var(--dark-color);
+            font-size: 2.5rem;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .back-button {
+            background: linear-gradient(135deg, var(--secondary-color), var(--blue-color));
+            color: white;
+            border: none;
+            padding: 1rem 1.8rem;
+            border-radius: 50px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(78, 205, 196, 0.4);
+        }
+        
+        .back-button:hover {
+            transform: translateX(-5px) scale(1.05);
+            box-shadow: 0 8px 20px rgba(78, 205, 196, 0.6);
+        }
+        
+        /* Learning Content */
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .learning-card {
+            background: white;
+            border-radius: 20px;
+            padding: 1.8rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 4px solid transparent;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .learning-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+        }
+        
+        .learning-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .learning-card.learned {
+            border-color: var(--green-color);
+        }
+        
+        .learning-card i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1.2rem;
+            filter: drop-shadow(2px 2px 3px rgba(0,0,0,0.1));
+        }
+        
+        .letter {
+            font-size: 5rem;
+            color: var(--dark-color);
+            font-weight: 900;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .sound-button {
+            background: linear-gradient(135deg, var(--accent-color), #FFB347);
+            color: var(--dark-color);
+            border: none;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            font-size: 1.8rem;
+            cursor: pointer;
+            margin: 1.5rem auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(255, 209, 102, 0.4);
+            font-weight: bold;
+        }
+        
+        .sound-button:hover {
+            transform: scale(1.2) rotate(10deg);
+            box-shadow: 0 8px 20px rgba(255, 209, 102, 0.6);
+        }
+        
+        .word {
+            font-size: 2.5rem;
+            color: var(--dark-color);
+            font-weight: 900;
+            margin: 0.5rem 0;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        .translation {
+            color: #666;
+            font-style: italic;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .image-container {
+            width: 100%;
+            height: 160px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 1.2rem;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            color: var(--primary-color);
+        }
+        
+        .sentence {
+            font-size: 1.8rem;
+            color: var(--dark-color);
+            line-height: 1.6;
+            padding: 1.2rem;
+            background-color: #f9f9f9;
+            border-radius: 15px;
+            margin-bottom: 1.2rem;
+            border-left: 6px solid var(--secondary-color);
+        }
+        
+        .learn-status {
+            margin-top: 1rem;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 700;
+            background-color: rgba(6, 214, 160, 0.1);
+            color: var(--green-color);
+            display: inline-block;
+        }
+        
+        /* Progress Section */
+        .progress-container {
+            background: linear-gradient(135deg, white, #f8f9ff);
+            border-radius: 25px;
+            padding: 2.5rem;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            margin-top: 3rem;
+            border: 5px solid white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .progress-container::before {
+            content: "⭐";
+            position: absolute;
+            font-size: 10rem;
+            opacity: 0.05;
+            top: -30px;
+            right: -30px;
+            transform: rotate(30deg);
+        }
+        
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        
+        .progress-header h2 {
+            color: var(--dark-color);
+            font-size: 2.2rem;
+            font-weight: 900;
+        }
+        
+        #progress-percentage {
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--primary-color);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .progress-bar {
+            height: 25px;
+            background-color: #f0f0f0;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 2.5rem;
+            box-shadow: inset 0 2px 10px rgba(0,0,0,0.1);
+            border: 3px solid white;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), var(--purple-color));
+            border-radius: 15px;
+            transition: width 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .progress-fill::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            background-image: linear-gradient(
+                -45deg, 
+                rgba(255,255,255,0.2) 25%, 
+                transparent 25%, 
+                transparent 50%, 
+                rgba(255,255,255,0.2) 50%, 
+                rgba(255,255,255,0.2) 75%, 
+                transparent 75%, 
+                transparent
+            );
+            background-size: 50px 50px;
+            animation: move 2s linear infinite;
+        }
+        
+        @keyframes move {
+            0% { background-position: 0 0; }
+            100% { background-position: 50px 50px; }
+        }
+        
+        .progress-stats {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+        
+        .stat {
+            text-align: center;
+            flex: 1;
+            min-width: 170px;
+            background: white;
+            padding: 1.5rem;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s;
+        }
+        
+        .stat:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-value {
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .stat-label {
+            color: #666;
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--dark-color), #1a1c2f);
+            color: white;
+            padding: 3rem 2rem;
+            margin-top: 4rem;
+            border-top: 8px solid var(--accent-color);
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+        }
+        
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 2rem;
+            margin: 1.5rem 0;
+        }
+        
+        .social-icons a {
+            color: white;
+            font-size: 2.2rem;
+            transition: all 0.3s;
+            background: rgba(255, 255, 255, 0.1);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .social-icons a:hover {
+            color: var(--accent-color);
+            transform: translateY(-8px) scale(1.2);
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .copyright {
+            color: #aaa;
+            font-size: 1rem;
+            margin-top: 1.5rem;
+            text-align: center;
+            line-height: 1.6;
+        }
+        
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 2rem;
+            padding: 1rem;
+        }
+        
+        .page-button {
+            padding: 0.8rem 1.5rem;
+            background: linear-gradient(135deg, var(--secondary-color), var(--blue-color));
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .page-button:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(78, 205, 196, 0.4);
+        }
+        
+        .page-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .page-info {
+            font-weight: 700;
+            color: var(--dark-color);
+            font-size: 1.2rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1100px) {
+            .dashboard {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+            
+            header {
+                flex-direction: column;
+                gap: 1.5rem;
+                padding: 1.5rem;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .welcome-banner h1 {
+                font-size: 2rem;
+            }
+            
+            .welcome-banner p {
+                font-size: 1.1rem;
+            }
+            
+            .character {
+                font-size: 5rem;
+                right: 10px;
+            }
+            
+            .content-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+            
+            .module-section {
+                padding: 1.8rem;
+            }
+            
+            .progress-stats {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .stat {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .input-container {
+                flex-direction: column;
+            }
+            
+            .voice-buttons {
+                flex-direction: column;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .logo h1 {
+                font-size: 1.8rem;
+            }
+            
+            .logo-subtitle {
+                font-size: 0.9rem;
+            }
+            
+            .card h2 {
+                font-size: 1.8rem;
+            }
+            
+            .module-header {
+                flex-direction: column;
+                gap: 1.5rem;
+                align-items: flex-start;
+            }
+            
+            .back-button {
+                align-self: stretch;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <div class="logo-icon">
+                <i class="fas fa-robot"></i>
+            </div>
+            <div class="logo-text">
+                <h1><span>Polad</span> Uşaq Danışma</h1>
+                <div class="logo-subtitle">Azərbaycan dilini sevdirək!</div>
+            </div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#" class="nav-link active" data-section="dashboard">
+                    <i class="fas fa-home"></i> Ana Səhifə
+                </a></li>
+                <li><a href="#" class="nav-link" data-section="sounds">
+                    <i class="fas fa-volume-up"></i> Səslər
+                </a></li>
+                <li><a href="#" class="nav-link" data-section="syllables">
+                    <i class="fas fa-spell-check"></i> Hecalar
+                </a></li>
+                <li><a href="#" class="nav-link" data-section="words">
+                    <i class="fas fa-book"></i> Sözlər
+                </a></li>
+                <li><a href="#" class="nav-link" data-section="sentences">
+                    <i class="fas fa-comments"></i> Cümlələr
+                </a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Dashboard -->
+        <section id="dashboard" class="module-section active">
+            <div class="welcome-banner">
+                <h1>Uşaq Danışmaya Xoş Gəlmisiniz! 👋</h1>
+                <p>Bu platformada Polad ilə birlikdə Azərbaycan dilini səslər, hecalar, sözlər və cümlələrlə asan və əyləncəli şəkildə öyrənəcəksiniz!</p>
+                <div class="character">
+                    <i class="fas fa-child"></i>
+                </div>
+            </div>
+            
+            <div class="dashboard">
+                <!-- Səslər Kartı -->
+                <div class="card" data-module="sounds">
+                    <div class="card-icon">
+                        <i class="fas fa-volume-up"></i>
+                    </div>
+                    <h2>Səslər</h2>
+                    <p>Azərbaycan əlifbasının bütün səslərini dinləyin və tələffüz edin. Hərfləri öyrənin və onların səsləri ilə tanış olun.</p>
+                    <button class="card-button">
+                        <i class="fas fa-play"></i> Öyrənməyə Başla
+                    </button>
+                </div>
+                
+                <!-- Hecalar Kartı -->
+                <div class="card" data-module="syllables">
+                    <div class="card-icon">
+                        <i class="fas fa-spell-check"></i>
+                    </div>
+                    <h2>Hecalar</h2>
+                    <p>Səsləri birləşdirərək hecalar yaradın. Hecə oxumağı öyrənin və sözləri hissələrə ayırmağı mənimsəyin.</p>
+                    <button class="card-button">
+                        <i class="fas fa-play"></i> Öyrənməyə Başla
+                    </button>
+                </div>
+                
+                <!-- Sözlər Kartı -->
+                <div class="card" data-module="words">
+                    <div class="card-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h2>Sözlər</h2>
+                    <p>Əsas sözləri və onların mənalarını öyrənin. Təsvirlər və tələffüzlə sözləri mənimsəyin.</p>
+                    <button class="card-button">
+                        <i class="fas fa-play"></i> Öyrənməyə Başla
+                    </button>
+                </div>
+                
+                <!-- Cümlələr Kartı -->
+                <div class="card" data-module="sentences">
+                    <div class="card-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h2>Cümlələr</h2>
+                    <p>Sadə cümlələr qurmağı öyrənin. Gündəlik danışıq ifadələri ilə dil bacarıqlarınızı inkişaf etdirin.</p>
+                    <button class="card-button">
+                        <i class="fas fa-play"></i> Öyrənməyə Başla
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Özəl Söz Girişi -->
+            <div class="custom-input-section">
+                <h2><i class="fas fa-microphone-alt"></i> Özəl Söz Səsləndirmə</h2>
+                <p style="margin-bottom: 1.5rem; color: #555; font-size: 1.1rem;">
+                    İstədiyiniz sözü və ya cümləni yazın və qız və ya oğlan səsi ilə dinləyin.
+                </p>
+                
+                <div class="input-container">
+                    <input type="text" class="custom-input" id="custom-text" placeholder="Söz və ya cümlə yazın (məsələn: Salam, necəsiniz?)" maxlength="200">
+                    <button class="voice-button girl-voice" id="speak-girl">
+                        <i class="fas fa-female"></i> Qız Səsi
+                    </button>
+                    <button class="voice-button boy-voice" id="speak-boy">
+                        <i class="fas fa-male"></i> Oğlan Səsi
+                    </button>
+                </div>
+                
+                <div style="margin-top: 1rem; font-size: 0.9rem; color: #666;">
+                    <i class="fas fa-lightbulb"></i> İpucu: Söz və ya cümlələri yazdıqdan sonra istədiyiniz səs növünü seçin.
+                </div>
+            </div>
+            
+            <!-- Progress Section -->
+            <div class="progress-container">
+                <div class="progress-header">
+                    <h2>Sizin Tərəqqiniz 📈</h2>
+                    <span id="progress-percentage">0%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+                </div>
+                <div class="progress-stats">
+                    <div class="stat">
+                        <div class="stat-value" id="sounds-learned">0</div>
+                        <div class="stat-label">Öyrənilən Səs</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value" id="syllables-learned">0</div>
+                        <div class="stat-label">Öyrənilən Hecə</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value" id="words-learned">0</div>
+                        <div class="stat-label">Öyrənilən Söz</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value" id="sentences-learned">0</div>
+                        <div class="stat-label">Öyrənilən Cümlə</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Səslər Modulu -->
+        <section id="sounds" class="module-section">
+            <div class="module-header">
+                <h2><i class="fas fa-volume-up"></i> Səslər - Azərbaycan Əlifbası</h2>
+                <button class="back-button">
+                    <i class="fas fa-arrow-left"></i> Ana Səhifəyə Qayıt
+                </button>
+            </div>
+            
+            <p style="margin-bottom: 2rem; font-size: 1.2rem; color: #555; line-height: 1.6;">
+                Azərbaycan əlifbasının bütün səslərini dinləyin və təkrarlayın. Hər səsi dinləmək üçün səs düyməsinə basın. 
+                Öyrəndiyiniz səsləri qeyd etmək üçün kartın üzərinə klikləyin.
+            </p>
+            
+            <div class="content-grid" id="sounds-container">
+                <!-- Səslər JavaScript ilə yüklənəcək -->
+            </div>
+            
+            <div class="pagination">
+                <button class="page-button" id="sounds-prev">← Əvvəlki</button>
+                <span class="page-info" id="sounds-page-info">1/2</span>
+                <button class="page-button" id="sounds-next">Sonrakı →</button>
+            </div>
+        </section>
+        
+        <!-- Hecalar Modulu -->
+        <section id="syllables" class="module-section">
+            <div class="module-header">
+                <h2><i class="fas fa-spell-check"></i> Hecalar</h2>
+                <button class="back-button">
+                    <i class="fas fa-arrow-left"></i> Ana Səhifəyə Qayıt
+                </button>
+            </div>
+            
+            <p style="margin-bottom: 2rem; font-size: 1.2rem; color: #555; line-height: 1.6;">
+                Hecaları dinləyin və təkrarlayın. Səsləri birləşdirərək hecalar yaratmağı öyrənin. 
+                Hər hecanın nümunəsini görün və tələffüzünü dinləyin.
+            </p>
+            
+            <div class="content-grid" id="syllables-container">
+                <!-- Hecalar JavaScript ilə yüklənəcək -->
+            </div>
+            
+            <div class="pagination">
+                <button class="page-button" id="syllables-prev">← Əvvəlki</button>
+                <span class="page-info" id="syllables-page-info">1/3</span>
+                <button class="page-button" id="syllables-next">Sonrakı →</button>
+            </div>
+        </section>
+        
+        <!-- Sözlər Modulu -->
+        <section id="words" class="module-section">
+            <div class="module-header">
+                <h2><i class="fas fa-book"></i> Sözlər</h2>
+                <button class="back-button">
+                    <i class="fas fa-arrow-left"></i> Ana Səhifəyə Qayıt
+                </button>
+            </div>
+            
+            <p style="margin-bottom: 2rem; font-size: 1.2rem; color: #555; line-height: 1.6;">
+                Əsas sözləri öyrənin. Hər sözün tələffüzünü dinləyin, təsvirini görün və ingiliscə tərcüməsini öyrənin. 
+                Öyrəndiyiniz sözləri qeyd edin.
+            </p>
+            
+            <div class="content-grid" id="words-container">
+                <!-- Sözlər JavaScript ilə yüklənəcək -->
+            </div>
+            
+            <div class="pagination">
+                <button class="page-button" id="words-prev">← Əvvəlki</button>
+                <span class="page-info" id="words-page-info">1/5</span>
+                <button class="page-button" id="words-next">Sonrakı →</button>
+            </div>
+        </section>
+        
+        <!-- Cümlələr Modulu -->
+        <section id="sentences" class="module-section">
+            <div class="module-header">
+                <h2><i class="fas fa-comments"></i> Cümlələr</h2>
+                <button class="back-button">
+                    <i class="fas fa-arrow-left"></i> Ana Səhifəyə Qayıt
+                </button>
+            </div>
+            
+            <p style="margin-bottom: 2rem; font-size: 1.2rem; color: #555; line-height: 1.6;">
+                Gündəlik həyatda istifadə olunan sadə cümlələri öyrənin. Cümlələri dinləyin, təkrarlayın və ingiliscə tərcüməsini görün. 
+                Öyrəndiyiniz cümlələri qeyd edin.
+            </p>
+            
+            <div class="content-grid" id="sentences-container">
+                <!-- Cümlələr JavaScript ilə yüklənəcək -->
+            </div>
+            
+            <div class="pagination">
+                <button class="page-button" id="sentences-prev">← Əvvəlki</button>
+                <span class="page-info" id="sentences-page-info">1/5</span>
+                <button class="page-button" id="sentences-next">Sonrakı →</button>
+            </div>
+        </section>
+    </div>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <i class="fas fa-robot"></i>
+                <h3>Polad Uşaq Danışma</h3>
+            </div>
+            <p style="text-align: center; max-width: 600px; font-size: 1.2rem;">
+                Uşaqlara Azərbaycan dilini sevdirərək öyrədən interaktiv və əyləncəli platforma
+            </p>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+                <a href="#"><i class="fab fa-tiktok"></i></a>
+            </div>
+            <p class="copyright">
+                © 2025 Polad Uşaq Danışma. Bütün hüquqlar qorunur.<br>
+                Müəlliflik hüququ: Əkbərli Polad<br>
+                Azərbaycan dilini sevirik, öyrədirik, inkişaf etdiririk!
+            </p>
+        </div>
+    </footer>
+    
+    <!-- JavaScript -->
+    <script>
+        // Tam Azərbaycan əlifbası məlumatları
+        const learningData = {
+            sounds: [
+                {letter: "A", sound: "a", example: "Alma"},
+                {letter: "B", sound: "b", example: "Balıq"},
+                {letter: "C", sound: "c", example: "Ceyran"},
+                {letter: "Ç", sound: "ç", example: "Çiçək"},
+                {letter: "D", sound: "d", example: "Dəftər"},
+                {letter: "E", sound: "e", example: "Ev"},
+                {letter: "Ə", sound: "ə", example: "Əl"},
+                {letter: "F", sound: "f", example: "Fənər"},
+                {letter: "G", sound: "g", example: "Gül"},
+                {letter: "Ğ", sound: "ğ", example: "Ağac"},
+                {letter: "H", sound: "h", example: "Həyat"},
+                {letter: "X", sound: "x", example: "Xəritə"},
+                {letter: "I", sound: "ı", example: "Işıq"},
+                {letter: "İ", sound: "i", example: "İt"},
+                {letter: "J", sound: "j", example: "Jurnal"},
+                {letter: "K", sound: "k", example: "Kitab"},
+                {letter: "Q", sound: "q", example: "Qapı"},
+                {letter: "L", sound: "l", example: "Lampa"},
+                {letter: "M", sound: "m", example: "Masa"},
+                {letter: "N", sound: "n", example: "Nərgiz"},
+                {letter: "O", sound: "o", example: "Oyun"},
+                {letter: "Ö", sound: "ö", example: "Ördək"},
+                {letter: "P", sound: "p", example: "Pəncərə"},
+                {letter: "R", sound: "r", example: "Radio"},
+                {letter: "S", sound: "s", example: "Səhər"},
+                {letter: "Ş", sound: "ş", example: "Şəkil"},
+                {letter: "T", sound: "t", example: "Təyyarə"},
+                {letter: "U", sound: "u", example: "Uşaq"},
+                {letter: "Ü", sound: "ü", example: "Üzüm"},
+                {letter: "V", sound: "v", example: "Vaza"},
+                {letter: "Y", sound: "y", example: "Yumurta"},
+                {letter: "Z", sound: "z", example: "Zəfər"}
+            ],
+            
+            syllables: [
+                {syllable: "ba", example: "ba-lıq"},
+                {syllable: "ma", example: "ma-şa"},
+                {syllable: "sa", example: "sa-bun"},
+                {syllable: "la", example: "la-lə"},
+                {syllable: "da", example: "da-nış"},
+                {syllable: "na", example: "na-nə"},
+                {syllable: "pa", example: "pa-pağ"},
+                {syllable: "ta", example: "do-vşan"},
+                {syllable: "va", example: "va-za"},
+                {syllable: "za", example: "za-vod"},
+                {syllable: "ca", example: "ca-van"},
+                {syllable: "ça", example: "ça-dır"},
+                {syllable: "ga", example: "ga-z"},
+                {syllable: "ka", example: "ka-ləm"},
+                {syllable: "ha", example: "ha-va"},
+                {syllable: "ya", example: "ya-praq"},
+                {syllable: "ra", example: "ra-dio"},
+                {syllable: "şa", example: "şa-lvar"},
+                {syllable: "ta", example: "ta-van"},
+                {syllable: "fa", example: "fa-nər"},
+                {syllable: "qa", example: "qa-pı"},
+                {syllable: "xa", example: "xa-lı"},
+                {syllable: "ja", example: "ja-nvar"},
+                {syllable: "ca", example: "ca-mış"},
+                {syllable: "ça", example: "ça-yı"},
+                {syllable: "pa", example: "pa-lıd"},
+                {syllable: "ba", example: "ba-şqa"},
+                {syllable: "da", example: "da-ha"},
+                {syllable: "ga", example: "ga-ra"},
+                {syllable: "ha", example: "ha-mi"},
+                {syllable: "la", example: "la-pa"},
+                {syllable: "ma", example: "ma-na"},
+                {syllable: "na", example: "na-har"},
+                {syllable: "ra", example: "ra-hat"},
+                {syllable: "sa", example: "sa-bit"},
+                {syllable: "ta", example: "ta-mam"},
+                {syllable: "va", example: "va-xt"},
+                {syllable: "ya", example: "ya-da"},
+                {syllable: "za", example: "za-man"},
+                {syllable: "ağ", example: "ağ-ac"},
+                {syllable: "eş", example: "eş-şək"},
+                {syllable: "iş", example: "iş-çi"},
+                {syllable: "oğ", example: "oğ-lan"},
+                {syllable: "uş", example: "uş-aq"},
+                {syllable: "üz", example: "üz-üm"},
+                {syllable: "əl", example: "əl-ə"},
+                {syllable: "ər", example: "ər-kək"},
+                {syllable: "ış", example: "ış-ıq"},
+                {syllable: "öz", example: "öz-ü"}
+            ],
+            
+            words: [
+                // Təbiət
+                {word: "Alma", translation: "Apple", category: "meyvə", icon: "fas fa-apple-alt"},
+                {word: "Balıq", translation: "Fish", category: "heyvan", icon: "fas fa-fish"},
+                {word: "Ağac", translation: "Tree", category: "təbiət", icon: "fas fa-tree"},
+                {word: "Günəş", translation: "Sun", category: "təbiət", icon: "fas fa-sun"},
+                {word: "Su", translation: "Water", category: "təbiət", icon: "fas fa-tint"},
+                {word: "Göy", translation: "Sky", category: "təbiət", icon: "fas fa-cloud"},
+                {word: "Ay", translation: "Moon", category: "təbiət", icon: "fas fa-moon"},
+                {word: "Ulduz", translation: "Star", category: "təbiət", icon: "fas fa-star"},
+                {word: "Çiçək", translation: "Flower", category: "təbiət", icon: "fas fa-seedling"},
+                {word: "Qar", translation: "Snow", category: "təbiət", icon: "fas fa-snowflake"},
+                {word: "Yağış", translation: "Rain", category: "təbiət", icon: "fas fa-cloud-rain"},
+                {word: "Külək", translation: "Wind", category: "təbiət", icon: "fas fa-wind"},
+                {word: "Dağ", translation: "Mountain", category: "təbiət", icon: "fas fa-mountain"},
+                {word: "Dəniz", translation: "Sea", category: "təbiət", icon: "fas fa-water"},
+                {word: "Çay", translation: "River", category: "təbiət", icon: "fas fa-water"},
+                {word: "Meşə", translation: "Forest", category: "təbiət", icon: "fas fa-tree"},
+                {word: "Gül", translation: "Rose", category: "təbiət", icon: "fas fa-leaf"},
+                {word: "Yarpaq", translation: "Leaf", category: "təbiət", icon: "fas fa-leaf"},
+                
+                // Heyvanlar
+                {word: "İt", translation: "Dog", category: "heyvan", icon: "fas fa-dog"},
+                {word: "Pişik", translation: "Cat", category: "heyvan", icon: "fas fa-cat"},
+                {word: "At", translation: "Horse", category: "heyvan", icon: "fas fa-horse"},
+                {word: "İnək", translation: "Cow", category: "heyvan", icon: "fas fa-cow"},
+                {word: "Quş", translation: "Bird", category: "heyvan", icon: "fas fa-dove"},
+                {word: "Arı", translation: "Bee", category: "heyvan", icon: "fas fa-bug"},
+                {word: "Kəpənək", translation: "Butterfly", category: "heyvan", icon: "fas fa-butterfly"},
+                {word: "Dovşan", translation: "Rabbit", category: "heyvan", icon: "fas fa-rabbit"},
+                {word: "Tülkü", translation: "Fox", category: "heyvan", icon: "fas fa-paw"},
+                {word: "Ayı", translation: "Bear", category: "heyvan", icon: "fas fa-paw"},
+                {word: "Aslan", translation: "Lion", category: "heyvan", icon: "fas fa-paw"},
+                {word: "Fil", translation: "Elephant", category: "heyvan", icon: "fas fa-paw"},
+                {word: "Zürafə", translation: "Giraffe", category: "heyvan", icon: "fas fa-paw"},
+                {word: "Qurbağa", translation: "Frog", category: "heyvan", icon: "fas fa-frog"},
+                {word: "Tısbağa", translation: "Turtle", category: "heyvan", icon: "fas fa-paw"},
+                {word: "Balaca", translation: "Small", category: "heyvan", icon: "fas fa-paw"},
+                
+                // Qida
+                {word: "Çörək", translation: "Bread", category: "qida", icon: "fas fa-bread-slice"},
+                {word: "Süd", translation: "Milk", category: "qida", icon: "fas fa-glass-whiskey"},
+                {word: "Şirniyyat", translation: "Dessert", category: "qida", icon: "fas fa-cookie"},
+                {word: "Tort", translation: "Cake", category: "qida", icon: "fas fa-birthday-cake"},
+                {word: "Şəkər", translation: "Sugar", category: "qida", icon: "fas fa-candy-cane"},
+                {word: "Düyü", translation: "Rice", category: "qida", icon: "fas fa-utensils"},
+                {word: "Ət", translation: "Meat", category: "qida", icon: "fas fa-drumstick-bite"},
+                {word: "Tərəvəz", translation: "Vegetable", category: "qida", icon: "fas fa-carrot"},
+                {word: "Meyvə", translation: "Fruit", category: "qida", icon: "fas fa-apple-alt"},
+                {word: "Portağal", translation: "Orange", category: "qida", icon: "fas fa-lemon"},
+                {word: "Banana", translation: "Banana", category: "qida", icon: "fas fa-lemon"},
+                {word: "Üzüm", translation: "Grape", category: "qida", icon: "fas fa-grapes"},
+                {word: "Çiyələk", translation: "Strawberry", category: "qida", icon: "fas fa-berry"},
+                {word: "Qarpız", translation: "Watermelon", category: "qida", icon: "fas fa-watermelon"},
+                {word: "Badam", translation: "Almond", category: "qida", icon: "fas fa-seedling"},
+                {word: "Fındıq", translation: "Hazelnut", category: "qida", icon: "fas fa-seedling"},
+                
+                // Ev əşyaları
+                {word: "Ev", translation: "House", category: "yer", icon: "fas fa-home"},
+                {word: "Stol", translation: "Table", category: "əşya", icon: "fas fa-table"},
+                {word: "Stul", translation: "Chair", category: "əşya", icon: "fas fa-chair"},
+                {word: "Yataq", translation: "Bed", category: "əşya", icon: "fas fa-bed"},
+                {word: "Pəncərə", translation: "Window", category: "əşya", icon: "fas fa-window-maximize"},
+                {word: "Qapı", translation: "Door", category: "əşya", icon: "fas fa-door-open"},
+                {word: "Lampa", translation: "Lamp", category: "əşya", icon: "fas fa-lightbulb"},
+                {word: "Saat", translation: "Clock", category: "əşya", icon: "fas fa-clock"},
+                {word: "Telefon", translation: "Phone", category: "əşya", icon: "fas fa-phone"},
+                {word: "Televizor", translation: "TV", category: "əşya", icon: "fas fa-tv"},
+                {word: "Kitab", translation: "Book", category: "əşya", icon: "fas fa-book"},
+                {word: "Dəftər", translation: "Notebook", category: "əşya", icon: "fas fa-book-open"},
+                {word: "Qələm", translation: "Pen", category: "əşya", icon: "fas fa-pen"},
+                {word: "Karandaş", translation: "Pencil", category: "əşya", icon: "fas fa-pencil-alt"},
+                {word: "Şkaf", translation: "Wardrobe", category: "əşya", icon: "fas fa-archive"},
+                {word: "Ayna", translation: "Mirror", category: "əşya", icon: "fas fa-user"},
+                
+                // Geyim
+                {word: "Paltar", translation: "Clothes", category: "geyim", icon: "fas fa-tshirt"},
+                {word: "Köynək", translation: "Shirt", category: "geyim", icon: "fas fa-tshirt"},
+                {word: "Şalvar", translation: "Pants", category: "geyim", icon: "fas fa-tshirt"},
+                {word: "Ayqqabı", translation: "Shoes", category: "geyim", icon: "fas fa-shoe-prints"},
+                {word: "Çəkmə", translation: "Boots", category: "geyim", icon: "fas fa-boot"},
+                {word: "Baret", translation: "Beret", category: "geyim", icon: "fas fa-hat-cowboy"},
+                {word: "Şapka", translation: "Hat", category: "geyim", icon: "fas fa-hat-cowboy"},
+                {word: "Cəbbə", translation: "Jacket", category: "geyim", icon: "fas fa-vest"},
+                {word: "Palto", translation: "Coat", category: "geyim", icon: "fas fa-vest"},
+                
+                // Rənglər
+                {word: "Qırmızı", translation: "Red", category: "rəng", icon: "fas fa-palette"},
+                {word: "Yaşıl", translation: "Green", category: "rəng", icon: "fas fa-palette"},
+                {word: "Mavi", translation: "Blue", category: "rəng", icon: "fas fa-palette"},
+                {word: "Sarı", translation: "Yellow", category: "rəng", icon: "fas fa-palette"},
+                {word: "Ağ", translation: "White", category: "rəng", icon: "fas fa-palette"},
+                {word: "Qara", translation: "Black", category: "rəng", icon: "fas fa-palette"},
+                {word: "Bənövşəyi", translation: "Purple", category: "rəng", icon: "fas fa-palette"},
+                {word: "Çəhrayı", translation: "Pink", category: "rəng", icon: "fas fa-palette"},
+                {word: "Narıncı", translation: "Orange", category: "rəng", icon: "fas fa-palette"},
+                {word: "Boz", translation: "Gray", category: "rəng", icon: "fas fa-palette"},
+                {word: "Qəhvəyi", translation: "Brown", category: "rəng", icon: "fas fa-palette"},
+                
+                // Şəxslər
+                {word: "Qız", translation: "Girl", category: "şəxs", icon: "fas fa-female"},
+                {word: "Oğlan", translation: "Boy", category: "şəxs", icon: "fas fa-male"},
+                {word: "Uşaq", translation: "Child", category: "şəxs", icon: "fas fa-child"},
+                {word: "Böyük", translation: "Adult", category: "şəxs", icon: "fas fa-user"},
+                {word: "Ana", translation: "Mother", category: "şəxs", icon: "fas fa-female"},
+                {word: "Ata", translation: "Father", category: "şəxs", icon: "fas fa-male"},
+                {word: "Bacı", translation: "Sister", category: "şəxs", icon: "fas fa-female"},
+                {word: "Qardaş", translation: "Brother", category: "şəxs", icon: "fas fa-male"},
+                {word: "Nənə", translation: "Grandmother", category: "şəxs", icon: "fas fa-female"},
+                {word: "Baba", translation: "Grandfather", category: "şəxs", icon: "fas fa-male"},
+                {word: "Müəllim", translation: "Teacher", category: "şəxs", icon: "fas fa-user-graduate"},
+                {word: "Həkim", translation: "Doctor", category: "şəxs", icon: "fas fa-user-md"},
+                {word: "Polis", translation: "Police", category: "şəxs", icon: "fas fa-user-shield"},
+                
+                // Nəqliyyat
+                {word: "Maşın", translation: "Car", category: "nəqliyyat", icon: "fas fa-car"},
+                {word: "Avtobus", translation: "Bus", category: "nəqliyyat", icon: "fas fa-bus"},
+                {word: "Təyyarə", translation: "Airplane", category: "nəqliyyat", icon: "fas fa-plane"},
+                {word: "Qatar", translation: "Train", category: "nəqliyyat", icon: "fas fa-train"},
+                {word: "Gəmi", translation: "Ship", category: "nəqliyyat", icon: "fas fa-ship"},
+                {word: "Velosiped", translation: "Bicycle", category: "nəqliyyat", icon: "fas fa-bicycle"},
+                {word: "Motosiklet", translation: "Motorcycle", category: "nəqliyyat", icon: "fas fa-motorcycle"},
+                
+                // Oyuncaqlar
+                {word: "Top", translation: "Ball", category: "oyuncaq", icon: "fas fa-basketball-ball"},
+                {word: "Kukla", translation: "Doll", category: "oyuncaq", icon: "fas fa-dice"},
+                {word: "Avtomobil", translation: "Toy car", category: "oyuncaq", icon: "fas fa-car-side"},
+                {word: "Puzzle", translation: "Puzzle", category: "oyuncaq", icon: "fas fa-puzzle-piece"},
+                {word: "Lego", translation: "Lego", category: "oyuncaq", icon: "fas fa-cube"},
+                {word: "Təyyarə", translation: "Toy plane", category: "oyuncaq", icon: "fas fa-paper-plane"},
+                {word: "Qurbağa", translation: "Toy frog", category: "oyuncaq", icon: "fas fa-frog"}
+            ],
+            
+            sentences: [
+                {sentence: "Mən uşağam.", translation: "I am a child."},
+                {sentence: "Bu almаdır.", translation: "This is an apple."},
+                {sentence: "Günəş parlayır.", translation: "The sun is shining."},
+                {sentence: "Mənim adım ...-dır.", translation: "My name is ..."},
+                {sentence: "Mən sevirəm.", translation: "I love."},
+                {sentence: "Bu evdir.", translation: "This is a house."},
+                {sentence: "Su sərin-dir.", translation: "Water is cool."},
+                {sentence: "Kitab maraqlıdır.", translation: "The book is interesting."},
+                {sentence: "Mən yemək yeyirəm.", translation: "I am eating food."},
+                {sentence: "O, balıq tutur.", translation: "He/She is catching fish."},
+                {sentence: "Biz oynayırıq.", translation: "We are playing."},
+                {sentence: "Siz danışırsınız.", translation: "You are speaking."},
+                {sentence: "Onlar gülürlər.", translation: "They are laughing."},
+                {sentence: "Hava gözəldir.", translation: "The weather is beautiful."},
+                {sentence: "Məktəbə gedirəm.", translation: "I go to school."},
+                {sentence: "Ana yemək bişirir.", translation: "Mother is cooking food."},
+                {sentence: "Atam işə gedir.", translation: "My father goes to work."},
+                {sentence: "Mən yorğunam.", translation: "I am tired."},
+                {sentence: "O, xoşbəxtdir.", translation: "He/She is happy."},
+                {sentence: "Biz bacarıqlıyıq.", translation: "We are skilled."},
+                {sentence: "Siz gözəlsiniz.", translation: "You are beautiful."},
+                {sentence: "Onlar ağıllıdır.", translation: "They are smart."},
+                {sentence: "Bu böyükdür.", translation: "This is big."},
+                {sentence: "O kiçikdir.", translation: "That is small."},
+                {sentence: "Mavi göy gözəldir.", translation: "Blue sky is beautiful."},
+                {sentence: "Yaşıl ağac böyükdür.", translation: "Green tree is big."},
+                {sentence: "Qırmızı alma şirindir.", translation: "Red apple is sweet."},
+                {sentence: "Sarı günəş parlaqdır.", translation: "Yellow sun is bright."},
+                {sentence: "Ağ qar sərin-dir.", translation: "White snow is cool."},
+                {sentence: "Qara gecə qaranlıqdır.", translation: "Black night is dark."},
+                {sentence: "Mən kitab oxuyuram.", translation: "I am reading a book."},
+                {sentence: "O, şəkil çəkir.", translation: "He/She is drawing a picture."},
+                {sentence: "Biz mahnı oxuyuruq.", translation: "We are singing a song."},
+                {sentence: "Siz rəqs edirsiniz.", translation: "You are dancing."},
+                {sentence: "Onlar oyun oynayır.", translation: "They are playing a game."},
+                {sentence: "Mən su içirəm.", translation: "I am drinking water."},
+                {sentence: "O, yemək yeyir.", translation: "He/She is eating food."},
+                {sentence: "Biz havada uçuruq.", translation: "We are flying in the sky."},
+                {sentence: "Siz yerə enirsiniz.", translation: "You are landing on the ground."},
+                {sentence: "Onlar qaçırlar.", translation: "They are running."},
+                {sentence: "Mən gəzirəm.", translation: "I am walking."},
+                {sentence: "O, atlayır.", translation: "He/She is jumping."},
+                {sentence: "Biz üzürük.", translation: "We are swimming."},
+                {sentence: "Siz oturursunuz.", translation: "You are sitting."},
+                {sentence: "Onlar dururlar.", translation: "They are standing."},
+                {sentence: "Mən yuxuluyam.", translation: "I am sleepy."},
+                {sentence: "O, oyaqdır.", translation: "He/She is awake."},
+                {sentence: "Biz səsləşirik.", translation: "We are agreeing."},
+                {sentence: "Siz mübahisə edirsiniz.", translation: "You are arguing."},
+                {sentence: "Onlar danışırlar.", translation: "They are talking."},
+                {sentence: "Mən dinləyirəm.", translation: "I am listening."},
+                {sentence: "O, baxır.", translation: "He/She is looking."},
+                {sentence: "Biz gözləyirik.", translation: "We are waiting."},
+                {sentence: "Siz gəlirsiniz.", translation: "You are coming."},
+                {sentence: "Onlar gedirlər.", translation: "They are going."},
+                {sentence: "Mən alıram.", translation: "I am taking."},
+                {sentence: "O, verir.", translation: "He/She is giving."},
+                {sentence: "Biz sevirik.", translation: "We are loving."},
+                {sentence: "Siz nifrət edirsiniz.", translation: "You are hating."},
+                {sentence: "Onlar xatırlayırlar.", translation: "They are remembering."},
+                {sentence: "Mən unuduram.", translation: "I am forgetting."},
+                {sentence: "O, bilir.", translation: "He/She knows."},
+                {sentence: "Biz öyrənirik.", translation: "We are learning."},
+                {sentence: "Siz öyrədirsiniz.", translation: "You are teaching."},
+                {sentence: "Onlar başa düşürlər.", translation: "They understand."},
+                {sentence: "Mən düşünürəm.", translation: "I am thinking."},
+                {sentence: "O, inanır.", translation: "He/She believes."},
+                {sentence: "Biz ümid edirik.", translation: "We are hoping."},
+                {sentence: "Siz qorxursunuz.", translation: "You are afraid."},
+                {sentence: "Onlar cəsarətlidirlər.", translation: "They are brave."},
+                {sentence: "Mən şadəm.", translation: "I am glad."},
+                {sentence: "O, kədərlidir.", translation: "He/She is sad."},
+                {sentence: "Biz qəzəbləyirik.", translation: "We are angry."},
+                {sentence: "Siz sakit-siniz.", translation: "You are calm."},
+                {sentence: "Onlar həyəcanlıdırlar.", translation: "They are excited."},
+                {sentence: "Mən sakitəm.", translation: "I am quiet."},
+                {sentence: "O, səs-küylüdür.", translation: "He/She is noisy."},
+                {sentence: "Biz mehribanıq.", translation: "We are kind."},
+                {sentence: "Siz sərt-siniz.", translation: "You are strict."},
+                {sentence: "Onlar mülayimdirlər.", translation: "They are gentle."},
+                {sentence: "Mən sadiqəm.", translation: "I am loyal."},
+                {sentence: "O, xaindir.", translation: "He/She is treacherous."},
+                {sentence: "Biz dürüstük.", translation: "We are honest."},
+                {sentence: "Siz aldatırsınız.", translation: "You are deceiving."},
+                {sentence: "Onlar kömək edirlər.", translation: "They are helping."},
+                {sentence: "Mən kömək istəyirəm.", translation: "I need help."},
+                {sentence: "O, təklif edir.", translation: "He/She is offering."},
+                {sentence: "Biz qəbul edirik.", translation: "We are accepting."},
+                {sentence: "Siz rədd edirsiniz.", translation: "You are rejecting."},
+                {sentence: "Onlar razılaşırlar.", translation: "They are agreeing."},
+                {sentence: "Mən narazıyam.", translation: "I am dissatisfied."},
+                {sentence: "O, məmnundur.", translation: "He/She is satisfied."},
+                {sentence: "Biz şükür edirik.", translation: "We are thankful."},
+                {sentence: "Siz təşəkkür edirsiniz.", translation: "You are thanking."},
+                {sentence: "Onlar salam verirlər.", translation: "They are greeting."},
+                {sentence: "Mən vidalaşıram.", translation: "I am saying goodbye."},
+                {sentence: "O, xoş gəldin deyir.", translation: "He/She is saying welcome."},
+                {sentence: "Biz üzr istəyirik.", translation: "We are apologizing."},
+                {sentence: "Siz bağışlayırsınız.", translation: "You are forgiving."},
+                {sentence: "Onlar unudurlar.", translation: "They are forgetting."},
+                {sentence: "Mən bağışlayıram.", translation: "I forgive."},
+                {sentence: "O, unudur.", translation: "He/She forgets."},
+                {sentence: "Biz xatırlayırıq.", translation: "We remember."},
+                {sentence: "Siz sevindirirsiniz.", translation: "You are making happy."},
+                {sentence: "Onlar kədərləndirirlər.", translation: "They are making sad."},
+                {sentence: "Mən güldürürəm.", translation: "I am making laugh."},
+                {sentence: "O, ağladır.", translation: "He/She is making cry."}
+            ]
+        };
+        
+        // İstifadəçi irəliləyiş məlumatları
+        let userProgress = {
+            sounds: [],
+            syllables: [],
+            words: [],
+            sentences: [],
+            lastActivity: new Date()
+        };
+        
+        // Səhifələmə dəyişənləri
+        let currentPage = {
+            sounds: 1,
+            syllables: 1,
+            words: 1,
+            sentences: 1
+        };
+        
+        const itemsPerPage = 20;
+        
+        // LocalStorage-dan irəliləyişi yüklə
+        function loadProgress() {
+            const savedProgress = localStorage.getItem('poladUshaqDanismaProgress');
+            if (savedProgress) {
+                userProgress = JSON.parse(savedProgress);
+            }
+        }
+        
+        // İrəliləyişi LocalStorage-a saxla
+        function saveProgress() {
+            userProgress.lastActivity = new Date();
+            localStorage.setItem('poladUshaqDanismaProgress', JSON.stringify(userProgress));
+            updateProgressUI();
+        }
+        
+        // Proqramı başlat
+        document.addEventListener('DOMContentLoaded', function() {
+            loadProgress();
+            initializeNavigation();
+            generateLearningContent();
+            updateProgressUI();
+            setupPagination();
+            setupCustomInput();
+            
+            // Kart düymələrinə klik hadisələri əlavə et
+            document.querySelectorAll('.card-button').forEach(button => {
+                button.addEventListener('click', function() {
+                    const module = this.closest('.card').dataset.module;
+                    showModule(module);
+                });
+            });
+            
+            // Geri düymələrinə klik hadisələri əlavə et
+            document.querySelectorAll('.back-button').forEach(button => {
+                button.addEventListener('click', function() {
+                    showModule('dashboard');
+                });
+            });
+        });
+        
+        // Modullar arasında naviqasiya
+        function initializeNavigation() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const section = this.dataset.section;
+                    
+                    // Aktiv nav linkini yenilə
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Seçilmiş bölməni göstər
+                    showModule(section);
+                });
+            });
+        }
+        
+        // Müəyyən modulu göstər
+        function showModule(moduleId) {
+            // Bütün bölmələri gizlət
+            document.querySelectorAll('.module-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Seçilmiş bölməni göstər
+            document.getElementById(moduleId).classList.add('active');
+            
+            // Əsas moduldursa, naviqasiyanı yenilə
+            if (['sounds', 'syllables', 'words', 'sentences'].includes(moduleId)) {
+                document.querySelectorAll('.nav-link').forEach(link => {
+                    link.classList.remove('active');
+                    if (link.dataset.section === moduleId) {
+                        link.classList.add('active');
+                    }
+                });
+            }
+        }
+        
+        // Səhifələməni quraşdır
+        function setupPagination() {
+            setupPaginationForModule('sounds');
+            setupPaginationForModule('syllables');
+            setupPaginationForModule('words');
+            setupPaginationForModule('sentences');
+        }
+        
+        function setupPaginationForModule(module) {
+            const prevBtn = document.getElementById(`${module}-prev`);
+            const nextBtn = document.getElementById(`${module}-next`);
+            const pageInfo = document.getElementById(`${module}-page-info`);
+            
+            if (prevBtn && nextBtn) {
+                prevBtn.addEventListener('click', () => {
+                    if (currentPage[module] > 1) {
+                        currentPage[module]--;
+                        generateModuleContent(module);
+                        updatePageInfo(module, pageInfo);
+                    }
+                });
+                
+                nextBtn.addEventListener('click', () => {
+                    const totalItems = learningData[module].length;
+                    const totalPages = Math.ceil(totalItems / itemsPerPage);
+                    
+                    if (currentPage[module] < totalPages) {
+                        currentPage[module]++;
+                        generateModuleContent(module);
+                        updatePageInfo(module, pageInfo);
+                    }
+                });
+                
+                updatePageInfo(module, pageInfo);
+            }
+        }
+        
+        function updatePageInfo(module, pageInfoElement) {
+            const totalItems = learningData[module].length;
+            const totalPages = Math.ceil(totalItems / itemsPerPage);
+            pageInfoElement.textContent = `${currentPage[module]}/${totalPages}`;
+        }
+        
+        // Özəl söz girişini quraşdır
+        function setupCustomInput() {
+            const girlBtn = document.getElementById('speak-girl');
+            const boyBtn = document.getElementById('speak-boy');
+            const customInput = document.getElementById('custom-text');
+            
+            girlBtn.addEventListener('click', () => {
+                const text = customInput.value.trim();
+                if (text) {
+                    speakText(text, 'girl');
+                } else {
+                    alert('Zəhmət olmasa söz və ya cümlə yazın!');
+                }
+            });
+            
+            boyBtn.addEventListener('click', () => {
+                const text = customInput.value.trim();
+                if (text) {
+                    speakText(text, 'boy');
+                } else {
+                    alert('Zəhmət olmasa söz və ya cümlə yazın!');
+                }
+            });
+            
+            // Enter düyməsi ilə də səsləndir
+            customInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    const text = customInput.value.trim();
+                    if (text) {
+                        speakText(text, 'girl');
+                    }
+                }
+            });
+        }
+        
+        // Hər modul üçün öyrənmə məzmununu yarat
+        function generateLearningContent() {
+            generateModuleContent('sounds');
+            generateModuleContent('syllables');
+            generateModuleContent('words');
+            generateModuleContent('sentences');
+        }
+        
+        // Müəyyən modulun məzmununu yarat
+        function generateModuleContent(module) {
+            const container = document.getElementById(`${module}-container`);
+            if (!container) return;
+            
+            container.innerHTML = '';
+            
+            const startIndex = (currentPage[module] - 1) * itemsPerPage;
+            const endIndex = startIndex + itemsPerPage;
+            const items = learningData[module].slice(startIndex, endIndex);
+            
+            items.forEach((item, index) => {
+                const globalIndex = startIndex + index;
+                const isLearned = userProgress[module].includes(globalIndex);
+                
+                let element;
+                
+                if (module === 'sounds') {
+                    element = createSoundElement(item, globalIndex, isLearned);
+                } else if (module === 'syllables') {
+                    element = createSyllableElement(item, globalIndex, isLearned);
+                } else if (module === 'words') {
+                    element = createWordElement(item, globalIndex, isLearned);
+                } else if (module === 'sentences') {
+                    element = createSentenceElement(item, globalIndex, isLearned);
+                }
+                
+                container.appendChild(element);
+            });
+        }
+        
+        // Səs elementi yarat
+        function createSoundElement(sound, index, isLearned) {
+            const soundElement = document.createElement('div');
+            soundElement.className = `learning-card ${isLearned ? 'learned' : ''}`;
+            soundElement.innerHTML = `
+                <div class="letter">${sound.letter}</div>
+                <p>Səs: <strong>${sound.sound}</strong></p>
+                <p>Nümunə: ${sound.example}</p>
+                <button class="sound-button" data-index="${index}">
+                    <i class="fas fa-volume-up"></i>
+                </button>
+                <div class="learn-status">${isLearned ? '✅ Öyrənildi' : '👆 Öyrən'}</div>
+            `;
+            
+            soundElement.addEventListener('click', function() {
+                if (!userProgress.sounds.includes(index)) {
+                    userProgress.sounds.push(index);
+                    saveProgress();
+                    this.classList.add('learned');
+                    this.querySelector('.learn-status').textContent = '✅ Öyrənildi';
+                    
+                    // Kiçik animasiya əlavə et
+                    this.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        this.style.transform = '';
+                    }, 200);
+                }
+            });
+            
+            const soundButton = soundElement.querySelector('.sound-button');
+            soundButton.addEventListener('click', function(e) {
+                e.stopPropagation();
+                speakText(sound.sound, 'girl');
+                
+                this.style.transform = 'scale(0.9)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 150);
+            });
+            
+            return soundElement;
+        }
+        
+        // Heca elementi yarat
+        function createSyllableElement(syllable, index, isLearned) {
+            const syllableElement = document.createElement('div');
+            syllableElement.className = `learning-card ${isLearned ? 'learned' : ''}`;
+            syllableElement.innerHTML = `
+                <div class="word" style="font-size: 3.5rem;">${syllable.syllable}</div>
+                <p>Nümunə: ${syllable.example}</p>
+                <button class="sound-button" data-index="${index}">
+                    <i class="fas fa-volume-up"></i>
+                </button>
+                <div class="learn-status">${isLearned ? '✅ Öyrənildi' : '👆 Öyrən'}</div>
+            `;
+            
+            syllableElement.addEventListener('click', function() {
+                if (!userProgress.syllables.includes(index)) {
+                    userProgress.syllables.push(index);
+                    saveProgress();
+                    this.classList.add('learned');
+                    this.querySelector('.learn-status').textContent = '✅ Öyrənildi';
+                }
+            });
+            
+            const soundButton = syllableElement.querySelector('.sound-button');
+            soundButton.addEventListener('click', function(e) {
+                e.stopPropagation();
+                speakText(syllable.syllable, 'girl');
+            });
+            
+            return syllableElement;
+        }
+        
+        // Söz elementi yarat
+        function createWordElement(word, index, isLearned) {
+            const wordElement = document.createElement('div');
+            wordElement.className = `learning-card ${isLearned ? 'learned' : ''}`;
+            wordElement.innerHTML = `
+                <div class="image-container">
+                    <i class="${word.icon}"></i>
+                </div>
+                <div class="word">${word.word}</div>
+                <div class="translation">${word.translation}</div>
+                <p>Kateqoriya: ${word.category}</p>
+                <button class="sound-button" data-index="${index}">
+                    <i class="fas fa-volume-up"></i>
+                </button>
+                <div class="learn-status">${isLearned ? '✅ Öyrənildi' : '👆 Öyrən'}</div>
+            `;
+            
+            wordElement.addEventListener('click', function() {
+                if (!userProgress.words.includes(index)) {
+                    userProgress.words.push(index);
+                    saveProgress();
+                    this.classList.add('learned');
+                    this.querySelector('.learn-status').textContent = '✅ Öyrənildi';
+                }
+            });
+            
+            const soundButton = wordElement.querySelector('.sound-button');
+            soundButton.addEventListener('click', function(e) {
+                e.stopPropagation();
+                speakText(word.word, 'girl');
+            });
+            
+            return wordElement;
+        }
+        
+        // Cümlə elementi yarat
+        function createSentenceElement(sentence, index, isLearned) {
+            const sentenceElement = document.createElement('div');
+            sentenceElement.className = `learning-card ${isLearned ? 'learned' : ''}`;
+            sentenceElement.innerHTML = `
+                <div class="sentence">${sentence.sentence}</div>
+                <div class="translation">${sentence.translation}</div>
+                <button class="sound-button" data-index="${index}">
+                    <i class="fas fa-volume-up"></i>
+                </button>
+                <div class="learn-status">${isLearned ? '✅ Öyrənildi' : '👆 Öyrən'}</div>
+            `;
+            
+            sentenceElement.addEventListener('click', function() {
+                if (!userProgress.sentences.includes(index)) {
+                    userProgress.sentences.push(index);
+                    saveProgress();
+                    this.classList.add('learned');
+                    this.querySelector('.learn-status').textContent = '✅ Öyrənildi';
+                }
+            });
+            
+            const soundButton = sentenceElement.querySelector('.sound-button');
+            soundButton.addEventListener('click', function(e) {
+                e.stopPropagation();
+                speakText(sentence.sentence, 'girl');
+            });
+            
+            return sentenceElement;
+        }
+        
+        // İrəliləyiş UI-ni yenilə
+        function updateProgressUI() {
+            const totalSounds = learningData.sounds.length;
+            const totalSyllables = learningData.syllables.length;
+            const totalWords = learningData.words.length;
+            const totalSentences = learningData.sentences.length;
+            
+            const learnedSounds = userProgress.sounds.length;
+            const learnedSyllables = userProgress.syllables.length;
+            const learnedWords = userProgress.words.length;
+            const learnedSentences = userProgress.sentences.length;
+            
+            const totalItems = totalSounds + totalSyllables + totalWords + totalSentences;
+            const learnedItems = learnedSounds + learnedSyllables + learnedWords + learnedSentences;
+            
+            const progressPercentage = totalItems > 0 ? Math.round((learnedItems / totalItems) * 100) : 0;
+            
+            // İrəliləyiş çubuğunu yenilə
+            document.getElementById('progress-fill').style.width = `${progressPercentage}%`;
+            document.getElementById('progress-percentage').textContent = `${progressPercentage}%`;
+            
+            // Statistikaları yenilə
+            document.getElementById('sounds-learned').textContent = `${learnedSounds}/${totalSounds}`;
+            document.getElementById('syllables-learned').textContent = `${learnedSyllables}/${totalSyllables}`;
+            document.getElementById('words-learned').textContent = `${learnedWords}/${totalWords}`;
+            document.getElementById('sentences-learned').textContent = `${learnedSentences}/${totalSentences}`;
+        }
+        
+        // Mətndən-səsə funksiyası
+        function speakText(text, voiceType = 'girl') {
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(text);
+                
+                // Azərbaycan dilini təyin et
+                utterance.lang = 'az-AZ';
+                
+                // Səs tipinə görə parametrləri tənzimlə
+                if (voiceType === 'girl') {
+                    utterance.rate = 0.9;
+                    utterance.pitch = 1.2;
+                    utterance.volume = 0.9;
+                } else if (voiceType === 'boy') {
+                    utterance.rate = 0.8;
+                    utterance.pitch = 0.9;
+                    utterance.volume = 1.0;
+                }
+                
+                // Mövcud səsləri yüklə
+                const voices = speechSynthesis.getVoices();
+                
+                // Səs tipinə görə səsi seç
+                let selectedVoice;
+                if (voiceType === 'girl') {
+                    selectedVoice = voices.find(voice => 
+                        (voice.lang === 'az-AZ' || voice.lang.startsWith('az')) &&
+                        voice.name.toLowerCase().includes('female')
+                    ) || voices.find(voice => 
+                        voice.lang === 'az-AZ' || voice.lang.startsWith('az')
+                    ) || voices.find(voice => 
+                        voice.name.toLowerCase().includes('female')
+                    );
+                } else {
+                    selectedVoice = voices.find(voice => 
+                        (voice.lang === 'az-AZ' || voice.lang.startsWith('az')) &&
+                        voice.name.toLowerCase().includes('male')
+                    ) || voices.find(voice => 
+                        voice.lang === 'az-AZ' || voice.lang.startsWith('az')
+                    ) || voices.find(voice => 
+                        voice.name.toLowerCase().includes('male')
+                    );
+                }
+                
+                if (selectedVoice) {
+                    utterance.voice = selectedVoice;
+                }
+                
+                // Səsləndirməni başlat
+                speechSynthesis.speak(utterance);
+                
+                // Səsləndirmə zamanı animasiya əlavə et
+                const activeButton = event ? event.target.closest('.sound-button') : null;
+                if (activeButton) {
+                    activeButton.innerHTML = '<i class="fas fa-volume-up"></i>';
+                    activeButton.style.backgroundColor = '#FF6B8B';
+                    
+                    setTimeout(() => {
+                        activeButton.innerHTML = '<i class="fas fa-volume-up"></i>';
+                        activeButton.style.backgroundColor = '';
+                    }, 1000);
+                }
+            } else {
+                alert('Səs sintezi dəstəklənmir. Zəhmət olmasa Chrome kimi müasir brauzer istifadə edin.');
+            }
+        }
+        
+        // Səslər yüklənəndə
+        if ('speechSynthesis' in window) {
+            // Səslərin yüklənməsini gözlə
+            let voicesLoaded = false;
+            
+            function loadVoices() {
+                if (!voicesLoaded) {
+                    voicesLoaded = true;
+                    // Səslər hazırdır
+                }
+            }
+            
+            // Səslər dəyişdikdə
+            speechSynthesis.onvoiceschanged = loadVoices;
+            
+            // Birbaşa da yoxla
+            loadVoices();
+        }
+    </script>
+</body>
+</html>
